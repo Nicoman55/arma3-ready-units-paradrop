@@ -18,7 +18,7 @@
 params [["_vehicle", objNull]];
 // diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_AddActionGRP)  _vehicle: ", _vehicle, " called ActionGRP"];
 if (isNull _vehicle) exitWith {};
-if !(local _vehicle) exitWith {_this remoteExec [NIC_GRP_fnc_AddActionGRP, _vehicle]};
+if (!hasInterface) exitWith {};													// actions are local: add them on every player machine
 if (!alive _vehicle) exitWith {};
 if !([_vehicle] call NIC_GRP_fnc_CheckAddActionGRP) exitWith {};
 if !(isNil{_vehicle getVariable "NIC_actionID_GRP"}) exitWith {};		// exit, if unit was already added the action

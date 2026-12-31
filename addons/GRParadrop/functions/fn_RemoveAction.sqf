@@ -18,7 +18,7 @@
 // NIC_GRP_fnc_RemoveAction = {
 params [["_object", objNull], ["_savedAction", ""]];
 if (isNull _object || _savedAction == "") exitWith {};
-if !(local _object) exitWith {_this remoteExec [NIC_GRP_fnc_RemoveAction, _object]};
+// actions are local to the machine that added them: remove them here
 if (!alive _object) exitWith {};
 if (isNil{_object getVariable _savedAction}) exitWith {};
 private _actionID = _object getVariable _savedAction;

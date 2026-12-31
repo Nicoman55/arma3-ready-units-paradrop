@@ -1,3 +1,20 @@
+// How To: no settings, only the tooltips count (CBA has no plain text entries)
+[
+	"NIC_GRP_howToInfantry",
+	"LIST",
+	[localize "STR_NIC_GRP_HOWTO_INF", localize "STR_NIC_GRP_HOWTO_INF_TIP"],
+	[localize "STR_NIC_GRP_TITLE", localize "STR_NIC_GRP_HOWTO"],
+	[[0], [localize "STR_NIC_GRP_HOWTO_VALUE"], 0],
+	2																							// every player has his own, nothing to synchronize
+] call CBA_fnc_addSetting;
+[
+	"NIC_GRP_howToVehicles",
+	"LIST",
+	[localize "STR_NIC_GRP_HOWTO_VEH", localize "STR_NIC_GRP_HOWTO_VEH_TIP"],
+	[localize "STR_NIC_GRP_TITLE", localize "STR_NIC_GRP_HOWTO"],
+	[[0], [localize "STR_NIC_GRP_HOWTO_VALUE"], 0],
+	2																							// every player has his own, nothing to synchronize
+] call CBA_fnc_addSetting;
 [
 	"NIC_GRP_pilotsReady",																		// internal setting name, should always contain a tag! This will be the global variable which takes the value of the setting.
 	"CHECKBOX",																					// setting type

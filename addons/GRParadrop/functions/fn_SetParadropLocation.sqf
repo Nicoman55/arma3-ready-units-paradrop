@@ -17,21 +17,18 @@
 		None
 */
 
-// NIC_GRP_fnc_SetParadropLocation  = {
+NIC_GRP_settingMarker = true;																	// the delete-on-click handler waits while the location is set
 private _setParadropLocation = addMissionEventHandler ["MapSingleClick", {
 	params ["", "_pos", "", ""];
-	
 	deleteMarker "NIC_GRP_Objective";
-	_markerstr = createMarkerLocal ["NIC_GRP_Objective", _pos];
-	"NIC_GRP_Objective" setMarkerTypeLocal "hd_objective";
+	createMarker ["NIC_GRP_Objective", _pos];																// global: jumpers are prepared on their owners' machines
+	"NIC_GRP_Objective" setMarkerType "hd_objective";
 	"NIC_GRP_Objective" setMarkerText "PARADROP";
 }];
 openMap [true, false];
-
-waitUntil {sleep 1; !visibleMap};
+sleep 0.5;
+waitUntil {sleep 0.5; !visibleMap};
 removeMissionEventHandler ["MapSingleClick", _setParadropLocation];
+NIC_GRP_settingMarker = false;
 
-[] call NIC_GRP_fnc_DelParadropLocation;
-
-// };
-
+if (isNil "NIC_GRP_delMarkerEH") then {[] call NIC_GRP_fnc_DelParadropLocation};

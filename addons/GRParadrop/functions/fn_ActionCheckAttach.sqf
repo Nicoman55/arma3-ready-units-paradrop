@@ -14,20 +14,12 @@
 		Bool
 */
 
-// NIC_GRP_fnc_ActionCheckAttach = {
 params [["_unit", objNull]];
 if (isNull _unit) exitWith {false};
-if !(local _unit) exitWith {_this remoteExecCall [NIC_GRP_fnc_ActionCheckAttach, _unit]};
 if (!alive _unit) exitWith {false};
+if (backpack _unit != "NIC_Bergen_dgtl_Para") exitWith {false};											// action only while wearing the vehicle parachute
+if (vehicle _unit != _unit) exitWith {false};
 private _vehicle = cursorObject;
-if (_unit distance _vehicle > NIC_GRP_attachDistance) exitWith {false};
-if !(isNil {_vehicle getVariable "NIC_GRP_parachuteHolder"}) exitWith {false};		// Exit, if another parachute is already attached
-private _allowed = false;
-{
-	if (_vehicle isKindOf _x) exitWith {
-		// hint formatText ["%1%2%3%4%5", time, "s object is kind of: ", _x];
-		_allowed = true;
-	};
-} forEach NIC_GRP_vehicleParachuteClasses;
-_allowed
-// };
+if (isNull _vehicle || {!alive _vehicle} || {_unit distance _vehicle > NIC_GRP_attachDistance}) exitWith {false};
+if !(isNull (_vehicle getVariable ["NIC_GRP_parachuteHolder", objNull])) exitWith {false};								// Exit, if another parachute is already attached
+(NIC_GRP_vehicleParachuteClasses findIf {_vehicle isKindOf _x}) >= 0

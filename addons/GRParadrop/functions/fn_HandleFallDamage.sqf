@@ -31,7 +31,7 @@ if (isNil {_vehicle getVariable "NIC_GRP_fallDamageContact"}) then {
 	private _event = _vehicle addEventHandler ["EpeContact", {
 		params ["_object1", "_object2", "_selection1", "_selection2", "_force"];
 		_velocity = velocity _object1;
-		diag_log formatText ["%1%2%3%4%5%6%7%8%9", time, "s (NIC_GRP_fnc_HandleFallDamage)  _object1: ", _object1, ", _object2: ", _object2, ", velocity: ", _velocity #2, ", _force: ", _force];
+		
 		_object1 removeEventHandler [_thisEvent, _thisEventHandler];
 		_object1 setVariable ["NIC_GRP_fallDamageContact", nil];
 	}];
@@ -50,13 +50,14 @@ while {getPos _vehicle #2 > _finalHeight} do {
 		_velocity = velocity _para;
 		// diag_log formatText ["%1%2%3%4%5", time, "s (NIC_GRP_fnc_HandleFallDamage)  velocity _para: ", _velocity];
 	};
-	private _finalHeight = 0.5 + abs(_velocity #2) / 50;
+	_finalHeight = 0.5 + abs(_velocity #2) / 50;
 	// hintsilent formatText ["%1%2%3%4%5", "hVel: ", round(_velocity #2), ", 	_fHei: ", _finalHeight];
 	if (getPos _vehicle #2 < abs(_velocity #2 * 3)) then {_sleep = 0.01};
 	sleep _sleep;
 };
 
-waitUntil {isTouchingGround _vehicle || getPosASL _vehicle #2 <= 0};
+private _landTimeout = time + 5;
+waitUntil {isTouchingGround _vehicle || getPosASL _vehicle #2 <= 0 || time > _landTimeout};			// v1.6: a floating boat fulfils neither
 sleep 0.1;
 private _horizontalSpeed = sqrt ((_velocity #0) ^ 2 + (_velocity #1) ^ 2);
 private _verticalSpeed = _velocity #2;

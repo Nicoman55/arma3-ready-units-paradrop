@@ -1,11 +1,16 @@
 /*
-	Author: 		Nicoman
+	Author: 		Nicoman, v1.6 rewritten by Claude
 	Function: 		NIC_GRP_fnc_ParachuteGlideGRP
-	Version: 		1.0
-	Edited Date: 	10.06.2022
+	Version: 		1.6
+	Edited Date: 	31.12.2026
 	
 	Description:
-		Simulate steered flight of a parachute controlled by an AI pilot
+		Simulate steered flight of a parachute controlled by an AI pilot, like a real paraglider:
+		- the parachute flies through the air with 5 - 10 m/s, and the wind carries it along
+		- it glides to a point downwind of the landing spot (upwind, if the wind is stronger than the parachute)
+		- too high: S-turns; turning costs height
+		- between 70 and 40 m height it turns into the wind, below 40 m there are no more turns
+		- just above the ground it flares
 	
 	Parameters:
 		_pilot:			Object - pilot of parachute, defaults to objNull
@@ -15,108 +20,102 @@
 		None
 */
 
-// NIC_GRP_fnc_ParachuteGlideGRP = {
 params [["_pilot", objNull], ["_destination", []]];
-if (isNil "_pilot" || count _destination == 0) exitWith {};
-if !(local _pilot) exitWith {_this remoteExecCall [NIC_GRP_fnc_ParachuteGlideGRP, _pilot]};
+if (isNull _pilot || {count _destination == 0}) exitWith {};
+if !(local _pilot) exitWith {_this remoteExec ["NIC_GRP_fnc_ParachuteGlideGRP", _pilot]};		// remoteExec: this function sleeps
 
-private [
-	"_position",
-	"_vectorDir",
-	"_vectorUp",
-	"_direction",
-	"_angle",
-	"_angle",
-	"_pitchAngle",
-	"_newPitch",
-	"_bank",
-	"_pitchBank",
-	"_vectorDiff",
-	"_newVectorUp",
-	"_velocity",
-	"_distance2D",
-	"_height",
-	"_atan",
-	"_coeffXY",
-	"_coeffZ",
-	"_glideIndex",
-	"_sinkIndex",
-	"_maxSpeed",
-	"_nearObjects",
-	"_distance"
-];
+private _openTimeout = time + 5;
+waitUntil {_pilot != vehicle _pilot || time > _openTimeout};
+if (_pilot == vehicle _pilot) exitWith {};
+private _parachute = vehicle _pilot;
+_parachute allowDamage false;
 
-private _defaultGlideIndex 	= 1.5;
-private _defaultSinkIndex 	= 6;
-private _defaultMaxSpeed 	= 65;
-private _maxSpeed 			= _defaultMaxSpeed;
-waitUntil {_pilot != vehicle _pilot};
-private _parachute 			= vehicle _pilot;
+private _minAirspeed	= 5;																	// brakes pulled (m/s)
+private _maxAirspeed	= 10;																	// full speed (m/s)
+private _finalAirspeed	= 7;																	// on the final leg (m/s)
+private _sinkStraight	= 3;																	// sink rate without turns (m/s)
+private _finalHeight	= 40;																	// no turns below (m)
+private _turnHeight		= 70;																	// starts to turn into the wind (m)
+private _turnRate		= 35;																	// fastest turn (degrees per second)
+
+private _groundHeight	= (getTerrainHeightASL _destination) max 0;
+private _heading		= getDir _parachute;
+private _turn			= 0;																	// current turn rate (degrees per second)
+private _calmHeading	= _parachute getDir _destination;										// no wind: land in flight direction
+private _finalHeading	= -1;
+private _velocity		= velocity _parachute;
+private _lastStep		= time;
 
 while {
 	_pilot != vehicle _pilot &&
-	(lifeState _pilot == "HEALTHY" || lifeState _pilot == "INJURED")
+	{lifeState _pilot == "HEALTHY" || lifeState _pilot == "INJURED"}
 } do {
 	waitUntil {!isGamePaused};
-	_position 	= getPosWorld _parachute;
-	_vectorDir 	= vectorDirVisual _parachute;
-	_vectorUp 	= vectorUpVisual _parachute;
-	_direction 	= getDirVisual _parachute;
-	_angle 		= _parachute getRelDir _destination;
-	_angle 		= ((_angle - 360 * floor(_angle / 180)) max - 55) min 55;
-	_pitchAngle = acos(_vectorUp vectorCos [0, 0, 1]);
-	_newPitch 	= _parachute getVariable ["setPitch", 0];
-	_distance2D = _parachute distance2D _destination;
+	private _step = (time - _lastStep) min 0.1;
+	_lastStep = time;
+	private _position	= getPosWorld _parachute;
+	private _agl		= getPos _parachute #2;
+	private _height		= _agl min (((getPosASL _parachute) #2 - _groundHeight) max 0);			// above the ground or above the landing spot, whatever is less
 	
-	if (time > _parachute getVariable ["nextPitch", 0]) then {
-		_newPitch = random abs (25 - _newPitch);
-		_parachute setVariable ["setPitch", _newPitch];
-		_parachute setVariable ["nextPitch", time + 3];
-		_maxSpeed = _defaultMaxSpeed;
-		if (abs(_direction - (_parachute getRelDir _destination)) > 30) then {										// reduce speed limit when not flying in direction of destination
-			_maxSpeed = 30;
-		};
-		if ((_distance2D < _defaultMaxSpeed || _position #2 < 15) && !(surfaceIsWater _position)) then {	// reduce speed limit near target position
-			_maxSpeed = (_distance2D min 20) min getPos _parachute #2;
-		};
-	};
-
-	_nearObjects = _parachute nearObjects ["ParachuteBase", 20];
-	_nearObjects = _nearObjects - [_parachute];
-	if (getPos _parachute #2 > 3 && (count _nearObjects < 0)) then {_pilot allowDamage true};
-	if (getPos _parachute #2 < 3 || (count _nearObjects > 0)) then {_pilot allowDamage false};
+	([_parachute, _pilot, 40] call NIC_GRP_fnc_KeepDistanceGRP) params ["_push", "_nearest"];
+	_pilot allowDamage (_agl > 3 && {_nearest > 20});
 	
-	_height			= _position #2;
-	_pitch 			= tan _newPitch;
-	_bank 			= tan - _angle;
-	_pitchBank 		= vectorNormalized [_pitch * cos (90 - _direction) - _bank * sin (90 - _direction), _pitch * sin (90 - _direction) + _bank * cos (90 - _direction), 1];
-	_vectorDiff		= _pitchBank vectorDiff _vectorUp;
-	_vectorDiff		= VectorNormalized _vectorDiff vectorMultiply (vectorMagnitude _vectorDiff min 0.5);
-	_newVectorUp	= _vectorUp vectorAdd (_vectorDiff vectorMultiply 0.01);
-	_velocity 		= velocityModelSpace _parachute;
-	_atan			= atan (_height / _distance2D);																	// elevation angle from destination to parachute
-	_coeffXY		= 0;
-	_coeffZ			= 0;		
-	// if (_atan > 25 && _distance2D < 150) then {																	// parachute is tweaked to velocity, if elevation angle is low, or not near desination
-	if (_atan < 25 || _distance2D > 150) then {																		// parachute is tweaked to velocity, if elevation angle is low, or not near desination
-		_coeffXY = (0.6 * (_atan / 45)) min 0.6;
-		_coeffZ = _coeffXY * 3;
+	// Wind and landing direction
+	private _wind		= [wind #0, wind #1, 0];
+	private _windSpeed	= vectorMagnitude _wind;
+	private _upwind		= if (_windSpeed > 0.7) then {(_wind #0) atan2 (_wind #1) + 180} else {_calmHeading};
+	if (_finalHeading >= 0) then {_upwind = _finalHeading};
+	private _finalDir	= [sin _upwind, cos _upwind, 0];
+	private _toSpot		= [(_destination #0) - (_position #0), (_destination #1) - (_position #1), 0];
+	
+	private _wantedHeading	= _upwind;
+	private _wantedAirspeed	= _finalAirspeed;
+	if (_height > _finalHeight && _finalHeading < 0) then {
+		// Way to the start of the final leg: from there wind and final airspeed carry him to the landing spot
+		private _finalTime	= _finalHeight / _sinkStraight;
+		private _toFinal	= _toSpot vectorDiff ((_wind vectorAdd (_finalDir vectorMultiply _finalAirspeed)) vectorMultiply _finalTime);
+		private _timeLeft	= ((_height - _finalHeight) / (_sinkStraight + 0.3)) max 1.5;
+		private _air		= (_toFinal vectorMultiply (1 / _timeLeft)) vectorDiff _wind;			// needed velocity through the air
+		private _airspeed	= vectorMagnitude _air;
+		_wantedHeading		= if (_airspeed > 0.1) then {(_air #0) atan2 (_air #1)} else {_upwind};
+		_wantedAirspeed		= (_airspeed max _minAirspeed) min _maxAirspeed;
+		if (_airspeed < _minAirspeed && _height > _turnHeight) then {								// too high: S-turns, everybody to the same side
+			private _side	= [-1, 1] select (floor (serverTime / 8) % 2 == 0);
+			_wantedHeading	= _wantedHeading + _side * acos (_airspeed / _minAirspeed);
+		};
+		if (_height < _turnHeight) then {															// turn into the wind, step by step
+			private _room	= 10 + 170 * (_height - _finalHeight) / (_turnHeight - _finalHeight);
+			private _off	= ((_wantedHeading - _upwind + 540) % 360) - 180;
+			_wantedHeading	= _upwind + ((_off max -_room) min _room);
+		};
+	} else {
+		// Final leg: straight into the wind, only the speed is adjusted
+		if (_finalHeading < 0) then {_finalHeading = _upwind};
+		private _needed		= (_toSpot vectorDotProduct _finalDir) / ((_height / _sinkStraight) max 1.5);
+		_wantedAirspeed		= ((_needed - (_wind vectorDotProduct _finalDir)) max _minAirspeed) min _maxAirspeed;
 	};
-	_glideIndex	= _defaultGlideIndex + _coeffXY;
-	_sinkIndex	= _defaultSinkIndex - _coeffZ;
-
-	if (speed _parachute > _maxSpeed || _height < 10) then {														// let's not exceed speed limit
-		_velocity set [0, ((_velocity #0 * 0.8) + 1/10 * _angle) / _glideIndex];									// horizontal velocity
-		_velocity set [1, ((_velocity #1 * 0.8) + 1/2 * _pitchAngle) / _glideIndex];								// horizontal velocity
-	};
-	_velocity = _parachute vectorModelToWorldVisual _velocity;
-	_velocity set [2, (_velocity #2 * 3 - 5) / _sinkIndex];															// vertical velocity
-
+	
+	// Turn, bank and sink
+	private _off	= ((_wantedHeading - _heading + 540) % 360) - 180;
+	private _rate	= ((_off * 1.2) max -_turnRate) min _turnRate;
+	_turn			= _turn + (((_rate - _turn) max (-60 * _step)) min (60 * _step));
+	_heading		= (_heading + _turn * _step + 360) % 360;
+	private _sink	= _sinkStraight + 1.5 * abs _turn / _turnRate;
+	if (_agl < 6) then {_sink = 1.5; _wantedAirspeed = _wantedAirspeed min 5};						// flare
+	
+	// Velocity over ground = velocity through the air + wind; others in the way: sidestep
+	private _wanted = ([sin _heading, cos _heading, 0] vectorMultiply _wantedAirspeed) vectorAdd _wind vectorAdd ([_push #0, _push #1, 0] vectorMultiply 6);
+	_wanted set [2, -_sink + (_push #2)];
+	private _change = _wanted vectorDiff _velocity;
+	private _most	= 6 * _step;
+	if (vectorMagnitude _change > _most) then {_change = (vectorNormalized _change) vectorMultiply _most};
+	_velocity = _velocity vectorAdd _change;
+	
+	private _bank	= 30 * _turn / _turnRate;
+	_parachute setVectorDirAndUp [
+		[sin _heading, cos _heading, 0],
+		[(sin _bank) * (cos _heading), -(sin _bank) * (sin _heading), cos _bank]
+	];
 	_parachute setVelocity _velocity;
-	_parachute setVectorDir ([_vectorDir, -1 / 75 * _angle * accTime] call BIS_fnc_rotateVector2D);
-	_parachute setVectorUp _newVectorUp;
 	sleep 0.01;
 };
-// };
-
-

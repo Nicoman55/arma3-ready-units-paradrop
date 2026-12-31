@@ -22,7 +22,7 @@ if (isNull _vehicle || isNull _unit) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_GetReadyParadrop) exit 0"];
 	false
 };
-if !(local _vehicle) exitWith {_this remoteExecCall [NIC_GRP_fnc_ActionCheckSetMarker, _vehicle]};
+// read-only check: works on every machine, no hand-over to the owner needed
 if (!alive _vehicle || !alive _unit) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_GetReadyParadrop) exit 1"];
 	false

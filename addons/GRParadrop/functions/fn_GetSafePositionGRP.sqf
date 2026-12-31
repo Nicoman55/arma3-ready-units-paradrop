@@ -18,7 +18,7 @@
 // NIC_GRP_fnc_GetSafePositionGRP = {
 params [["_unit", objNull], ["_maxDist", 30]];
 if (isNull _unit) exitWith {};
-if !(local _unit) exitWith {_this remoteExecCall [NIC_GRP_fnc_GetSafePositionGRP, _unit]};
+// read-only check: works on every machine, no hand-over to the owner needed
 
 private _center 	= [getpos _unit select 0, getpos _unit select 1];							// center position to search from
 if (getMarkerType "NIC_GRP_Objective" != "") then {
@@ -45,12 +45,12 @@ while {_center distance _safePos > _maxDist && _maxDist < 2000} do {
 
 private _waterPos = [_safePos, 0, _minDistWater, 0, 2, 80] call BIS_fnc_findSafePos;			// check, if found position is near water
 if (_safePos distance _waterPos <= _minDistWater) then {
-	private _arrowG = createVehicle ["Sign_Arrow_Green_F", _safePos, [], 0, "CAN_COLLIDE"];
+	
 	private _posDistance = (_waterPos distance _safePos) max _minDistWater;						// get distance from safe position to water position, at least 20 m
 	private _azimuth = _waterPos getDir _safePos;
-	_safePos = _arrowG getRelPos [_posDistance, _azimuth];										// define safe position in the oppositie direction of the water position
+	_safePos = _safePos getPos [_posDistance, _azimuth];										// define safe position in the oppositie direction of the water position
 	// diag_log formatText ["%1%2%3%4%5%6%7%8", time, "s  NIC_GRP_fnc_GetSafePositionGRP	safe pos was too near water, new safe pos: ", _safePos];
-	deleteVehicle _arrowG;
+	
 };
 
 // private _marker1 = createMarker [name _unit, _safePos];

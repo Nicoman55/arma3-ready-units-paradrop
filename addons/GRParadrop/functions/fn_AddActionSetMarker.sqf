@@ -17,7 +17,7 @@
 // NIC_GRP_fnc_AddActionSetMarker = {
 params [["_vehicle", objNull]];
 if (isNull _vehicle) exitWith {false};
-if !(local _vehicle) exitWith {_this remoteExecCall [NIC_GRP_fnc_AddActionSetMarker, _vehicle]};
+if (!hasInterface) exitWith {};													// actions are local: add on the pilot's machine
 if !(isNil{_vehicle getVariable "NIC_actionID_GRP_SetMarker"}) exitWith {};	// exit, if vehicle was already added the action
 private _actionID = _vehicle addAction [									// Add 'Get Ready For Paradropping' action to authorized units
 	localize "STR_NIC_GRP_SET_LOCATION",									// Title

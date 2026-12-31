@@ -16,14 +16,13 @@
 		None
 */
 
-// NIC_GRP_fnc_DelParadropLocation  = {
-addMissionEventHandler ["MapSingleClick", {
+NIC_GRP_delMarkerEH = addMissionEventHandler ["MapSingleClick", {										// one handler only: click on the marker deletes it
 	params ["", "_pos", "", ""];
-	private _mPos1 = getMarkerPos "NIC_GRP_Objective";
-	// diag_log formatText ["%1%2%3%4%5%6%7%8%9", time, "s  _mPos1: ", _mPos1, ", _pos: ", _pos];
-	if (_mPos1 distance2D _pos < 100) then {
+	if (missionNamespace getVariable ["NIC_GRP_settingMarker", false]) exitWith {};
+	if (getMarkerType "NIC_GRP_Objective" == "") exitWith {};
+	if ((getMarkerPos "NIC_GRP_Objective") distance2D _pos < 100) then {
 		deleteMarker "NIC_GRP_Objective";
 		removeMissionEventHandler ["MapSingleClick", _thisEventHandler];
+		NIC_GRP_delMarkerEH = nil;
 	};
 }];
-// };

@@ -14,7 +14,8 @@
 		None
 */
 
-if (format[localize "STR_BOCR_Main_ModuleAdd_Displayname"] == "") exitWith {};															// check for 'Backpack On Chest - Redux' mod
+// 'Backpack On Chest - Redux' is optional since 12/2026 (fallback: backpack is stored and returned after landing)
+// if (format[localize "STR_BOCR_Main_ModuleAdd_Displayname"] == "") exitWith {};															// check for 'Backpack On Chest - Redux' mod
 
 if (isNil "NIC_GRP_pilotsReady") then {NIC_GRP_pilotsReady 									= false};								// should pilots also get ready for paradropping?
 if (isNil "NIC_GRP_copilotsReady") then {NIC_GRP_copilotsReady 								= false};								// should copilots also get ready for paradropping?
@@ -65,8 +66,14 @@ NIC_GRP_ropeLength = [
 	// [_unit] spawn NIC_GRP_fnc_AddActionAttachParachute;
 // }];
 
-[missionNamespace, "arsenalClosed", {
-	{[_x] spawn NIC_GRP_fnc_AddActionAttachParachute;} forEach allPlayers;
-}] call BIS_fnc_addScriptedEventHandler;
+if (hasInterface) then {																				// 'Attach Vehicle Parachute' action for the local player; its condition checks the backpack
+	[] spawn {
+		waitUntil {!isNull player};
+		[player] call NIC_GRP_fnc_AddActionAttachParachute;
+		player addEventHandler ["Respawn", {params ["_unit"]; [_unit] spawn NIC_GRP_fnc_AddActionAttachParachute}];
+	};
+	[missionNamespace, "arsenalClosed", {[player] spawn NIC_GRP_fnc_AddActionAttachParachute}] call BIS_fnc_addScriptedEventHandler;
+	["ace_arsenal_displayClosed", {[player] spawn NIC_GRP_fnc_AddActionAttachParachute}] call CBA_fnc_addEventHandler;
+};
 
 // diag_log formatText ["%1%2%3%4%5%6%7", time, "s  NIC_GRP_fnc_GRPInit performed"];

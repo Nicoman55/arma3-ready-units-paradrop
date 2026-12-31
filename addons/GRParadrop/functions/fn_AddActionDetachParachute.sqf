@@ -18,7 +18,7 @@
 params [["_cargo", objNull]];
 // diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_AddActionDetachParachute) _cargo: ", _cargo];
 if (isNull _cargo) exitWith {};
-if !(local _cargo) exitWith {_this remoteExecCall [NIC_GRP_fnc_AddActionDetachParachute, _cargo]};
+if (!hasInterface) exitWith {};													// action is local: added on the machine of the player who attached the parachute
 if (!alive _cargo) exitWith {[_cargo, "NIC_AddActionDetachParachute"] call NIC_GRP_fnc_RemoveAction};
 if !(isNil{_cargo getVariable "NIC_AddActionDetachParachute"}) exitWith {};
 private _actionID = _cargo addAction [																						// Add 'Dettach Vehicle Parachute' action to vehicle
@@ -33,7 +33,7 @@ private _actionID = _cargo addAction [																						// Add 'Dettach Vehi
 ];
 _cargo setVariable ["NIC_AddActionDetachParachute", _actionID];
 // diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_AddActionDetachParachute) _cargo: ", _cargo];
-_cargo spawn NIC_GRP_fnc_VehParaDeployControl;
+[_cargo] remoteExec ["NIC_GRP_fnc_VehParaDeployControl", _cargo];					// fall watcher runs where the cargo is local
 	
 // diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_AddActionDetachParachute) _this: ", _this, ", _cargo: ", _cargo];
 // };

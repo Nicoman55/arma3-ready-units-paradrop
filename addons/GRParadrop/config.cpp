@@ -7,7 +7,7 @@ class CfgPatches {
 		};
 		weapons[] 			= {};
 		requiredVersion		= 0.1;
-		requiredAddons[]	= {};
+		requiredAddons[] = {"cba_main", "cba_xeh"};
 	};
 };
 class CfgFunctions {
@@ -36,6 +36,9 @@ class CfgFunctions {
 			class IsUnitAuthorized {};
 			class IsUnitCopilot {};	
 			class ParachuteGlideGRP {};
+			class KeepDistanceGRP {};					// v1.5
+			class LandingSpotGRP {};
+			class PrepareUnitGRP {};
 			class RemoveAbackpack {};
 			class RemoveAction {};
 			class SetParadropLocation {};	

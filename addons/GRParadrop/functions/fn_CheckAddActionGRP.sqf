@@ -20,7 +20,7 @@ if (isNull _vehicle) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_CheckAddActionGRP) exit 0"];
 	false
 };
-if !(local _vehicle) exitWith {_this remoteExecCall [NIC_GRP_fnc_CheckAddActionGRP, _vehicle]};
+// read-only check: works on every machine, no hand-over to the owner needed
 if (!alive _vehicle) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_CheckAddActionGRP) exit 1"];
 	false

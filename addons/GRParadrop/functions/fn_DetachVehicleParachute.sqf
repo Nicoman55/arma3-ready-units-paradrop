@@ -24,18 +24,18 @@ if (isNull _vehicle) exitWith {
 // diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_DetachVehicleParachute) _vehicle: ", _vehicle, ", _caller: ", _caller];
 if !(local _vehicle) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_DetachVehicleParachute) exit 2"];
-	_this remoteExecCall [NIC_GRP_fnc_DetachVehicleParachute, _vehicle]
+	_this remoteExecCall ["NIC_GRP_fnc_DetachVehicleParachute", _vehicle]
 };
 private _holder = _vehicle getVariable ["NIC_GRP_parachuteHolder", objNull];
 if (isNull _holder) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_DetachVehicleParachute) exit 3"];
 	[_vehicle, "NIC_AddActionDetachParachute"] call NIC_GRP_fnc_RemoveAction;
-	_vehicle setVariable ["NIC_GRP_parachuteHolder", nil];
+	_vehicle setVariable ["NIC_GRP_parachuteHolder", nil, true];
 	false
 };
 detach _holder;
 deleteVehicle _holder;
-_vehicle setVariable ["NIC_GRP_parachuteHolder", nil];
+_vehicle setVariable ["NIC_GRP_parachuteHolder", nil, true];
 [_vehicle, "NIC_AddActionDetachParachute"] call NIC_GRP_fnc_RemoveAction;
 if (isNull _caller) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_DetachVehicleParachute) exit 4"];
@@ -43,8 +43,8 @@ if (isNull _caller) exitWith {
 };
 if (backpack _caller == "") exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_DetachVehicleParachute) exit 5"];
-	_caller addBackpack "NIC_Bergen_dgtl_Para";
-	[_caller] call NIC_GRP_fnc_AddActionAttachParachute;
+	_caller addBackpackGlobal "NIC_Bergen_dgtl_Para";											// global: caller may be on another machine
+	[_caller] remoteExec ["NIC_GRP_fnc_AddActionAttachParachute", _caller];
 	true
 };
 _holder = "groundweaponholder" createVehicle position _vehicle; 

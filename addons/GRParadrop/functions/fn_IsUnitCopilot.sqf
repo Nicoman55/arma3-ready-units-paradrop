@@ -18,7 +18,7 @@
 // NIC_GRP_fnc_IsUnitCopilot = {
 params [["_unit", objNull], ["_vehicle", objNull]];
 if (isNull _unit || isNull _vehicle) exitWith {false};
-if !(local _unit) exitWith {_this remoteExecCall [NIC_GRP_fnc_IsUnitCopilot, _unit]};
+// read-only check: works on every machine, no hand-over to the owner needed
 if (!alive _unit) exitWith {false};
 private ["_trt"];
 private _cfg = configFile >> "CfgVehicles" >> typeOf (_vehicle);

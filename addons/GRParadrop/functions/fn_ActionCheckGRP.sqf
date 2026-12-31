@@ -22,7 +22,7 @@ if (isNull _vehicle || isNull _unit) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_ActionCheckGRP) exit 0"];
 	false
 };
-if !(local _vehicle) exitWith {_this remoteExecCall [NIC_GRP_fnc_ActionCheckGRP, _vehicle]};
+// read-only check: works on every machine, no hand-over to the owner needed
 if (!alive _vehicle || !alive _unit) exitWith {
 	// diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_ActionCheckGRP) exit 1"];
 	false
@@ -33,7 +33,7 @@ if (_unit != driver _vehicle && !([_unit, _vehicle] call NIC_GRP_fnc_IsUnitCopil
 };							// unit must be pilot or copilot
 private _crew = crew _vehicle;
 private _crew = _crew select {alive _x && !isPlayer _x && isNil {_x getVariable "NIC_grpEventGetOut"}};		// get crew of unit's vehicle, excluding players and dead units
-if (!NIC_GRP_pilotsReady) then {_crew deleteAt (_crew find driver _vehicle)};								// if pilots are not allowed, remove vehicles driver from crew
+if (!NIC_GRP_pilotsReady) then {_crew = _crew - [driver _vehicle]};								// if pilots are not allowed, remove vehicles driver from crew
 if (!NIC_GRP_copilotsReady) then {																			// if copilots are not allowed, remove copilot from crew
 	{
 		if ([_x, _vehicle] call NIC_GRP_fnc_IsUnitCopilot) exitWith {

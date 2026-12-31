@@ -2,127 +2,188 @@
 <Project name="NIC_GRP">
     <Package name="UGV_ENH">
 		<Key ID="STR_NIC_GRP_TITLE_VERSION">
-			<Original>Ready Units Paradrop v1.0</Original>
-			<German>Vorbeteiten Einheiten Paradrop v1.0</German>
+			<Original>Ready Units Paradrop v1.6</Original>
+			<English>Ready Units Paradrop v1.6</English>
+			<German>Ready Units Paradrop v1.6</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_TITLE">
 			<Original>NIC Ready Units Paradrop</Original>
+			<English>NIC Ready Units Paradrop</English>
 			<German>NICVorbeteiten Einheiten Paradrop</German>
+		</Key>
+		<Key ID="STR_NIC_GRP_HOWTO">
+			<Original>How To</Original>
+			<English>How To</English>
+			<German>Anleitung</German>
+		</Key>
+		<Key ID="STR_NIC_GRP_HOWTO_VALUE">
+			<Original>Hold the mouse over the name on the left</Original>
+			<English>Hold the mouse over the name on the left</English>
+			<German>Maus links über den Namen halten</German>
+		</Key>
+		<Key ID="STR_NIC_GRP_HOWTO_INF">
+			<Original>How to drop soldiers</Original>
+			<English>How to drop soldiers</English>
+			<German>Soldaten absetzen</German>
+		</Key>
+		<Key ID="STR_NIC_GRP_HOWTO_INF_TIP">
+			<Original>1. Load parachutes into the aircraft, or let your men wear them.\n2. Sit in the pilot or copilot seat: 'Everyone Get Ready For Paradropping'.\n    Select some of your men first, if only they should jump.\n3. Now there is a new action: 'Set Paradrop Location'. Click on the map, close the map.\n    Click again to move the marker. It stays for the next jump.\n4. Fly there and let them get out.\n\nThe AI glides to a safe place close to the marker. Without a marker it lands below the aircraft.\nSet the marker before they jump. They fly like real paragliders: the wind carries them, they land against it.\nDrop them upwind of the marker: calm up to 1.5 x your height away, in strong wind (10 m/s) 2 x your height.\nOn the wrong side in strong wind they will not reach the marker.\nDelete the marker: open the map without the action and click on it.\nPlayers steer their own parachute.</Original>
+			<English>1. Load parachutes into the aircraft, or let your men wear them.\n2. Sit in the pilot or copilot seat: 'Everyone Get Ready For Paradropping'.\n    Select some of your men first, if only they should jump.\n3. Now there is a new action: 'Set Paradrop Location'. Click on the map, close the map.\n    Click again to move the marker. It stays for the next jump.\n4. Fly there and let them get out.\n\nThe AI glides to a safe place close to the marker. Without a marker it lands below the aircraft.\nSet the marker before they jump. They fly like real paragliders: the wind carries them, they land against it.\nDrop them upwind of the marker: calm up to 1.5 x your height away, in strong wind (10 m/s) 2 x your height.\nOn the wrong side in strong wind they will not reach the marker.\nDelete the marker: open the map without the action and click on it.\nPlayers steer their own parachute.</English>
+			<German>1. Fallschirme ins Fluggerät laden, oder die Männer tragen sie schon.\n2. Als Pilot oder Copilot: 'Alle Zum Paradrop Bereitmachen'.\n    Vorher einzelne Männer auswählen, wenn nur diese springen sollen.\n3. Jetzt gibt es eine neue Aktion: 'Paradrop Ort Auswählen'. Auf die Karte klicken, Karte schließen.\n    Nochmal klicken verschiebt die Markierung. Sie bleibt für den nächsten Sprung.\n4. Hinfliegen und aussteigen lassen.\n\nDie KI gleitet zu einem sicheren Platz nahe der Markierung. Ohne Markierung landet sie unter dem Fluggerät.\nMarkierung vor dem Absprung setzen. Die Männer fliegen wie echte Gleitschirme: Der Wind trägt sie, sie landen gegen den Wind.\nAuf der Windseite der Markierung absetzen: bei Windstille bis 1,5 x die Flughöhe entfernt, bei starkem Wind (10 m/s) 2 x die Flughöhe.\nAuf der falschen Seite erreichen sie die Markierung bei starkem Wind nicht.\nMarkierung löschen: Karte ohne die Aktion öffnen und darauf klicken.\nSpieler steuern ihren Fallschirm selbst.</German>
+		</Key>
+		<Key ID="STR_NIC_GRP_HOWTO_VEH">
+			<Original>How to drop vehicles</Original>
+			<English>How to drop vehicles</English>
+			<German>Fahrzeuge abwerfen</German>
+		</Key>
+		<Key ID="STR_NIC_GRP_HOWTO_VEH_TIP">
+			<Original>1. Take the backpack 'Vehicle Parachute' and wear it.\n2. Stand next to the vehicle or crate, look at it: 'Attach Vehicle Parachute'.\n    Possible from 250 kg to 80 t.\n3. Lift it with ropes or load it into an aircraft, and drop it from high up.\n    A hint shows how long the ropes have to be.\n4. The parachute opens by itself.\n\nThe crew can stay inside. Vehicles do not steer, they come down where you drop them.\nAircraft with a vehicle bay (Blackfish) open their own parachute, this one is not needed there.\nTo take it off again: 'Detach Vehicle Parachute' at the vehicle.</Original>
+			<English>1. Take the backpack 'Vehicle Parachute' and wear it.\n2. Stand next to the vehicle or crate, look at it: 'Attach Vehicle Parachute'.\n    Possible from 250 kg to 80 t.\n3. Lift it with ropes or load it into an aircraft, and drop it from high up.\n    A hint shows how long the ropes have to be.\n4. The parachute opens by itself.\n\nThe crew can stay inside. Vehicles do not steer, they come down where you drop them.\nAircraft with a vehicle bay (Blackfish) open their own parachute, this one is not needed there.\nTo take it off again: 'Detach Vehicle Parachute' at the vehicle.</English>
+			<German>1. Den Rucksack 'Fahrzeugfallschirm' nehmen und tragen.\n2. Neben das Fahrzeug oder die Kiste stellen, ansehen: 'Fahrzeugfallschirm Anbringen'.\n    Möglich von 250 kg bis 80 t.\n3. Mit Seilen anheben oder in ein Flugzeug laden, und aus großer Höhe abwerfen.\n    Ein Hinweis zeigt, wie lang die Seile sein müssen.\n4. Der Fallschirm öffnet sich von selbst.\n\nDie Besatzung kann drin bleiben. Fahrzeuge steuern nicht, sie landen dort, wo sie abgeworfen werden.\nFlugzeuge mit Laderaum für Fahrzeuge (Blackfish) öffnen ihren eigenen Fallschirm, dieser ist dort nicht nötig.\nWieder abnehmen: 'Fahrzeugfallschirm Entfernen' am Fahrzeug.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_PILOTS">
 			<Original>Pilots</Original>
+			<English>Pilots</English>
 			<German>Piloten</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_PILOTS_TIP">
 			<Original>Pilots will also get ready for paradropping.</Original>
+			<English>Pilots will also get ready for paradropping.</English>
 			<German>Piloten bereiten sich ebenfalls vor für Paradropping.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_COPILOTS">
 			<Original>Copilots</Original>
+			<English>Copilots</English>
 			<German>Copiloten</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_COPILOTS_TIP">
 			<Original>Copilots will also get ready for paradropping.</Original>
+			<English>Copilots will also get ready for paradropping.</English>
 			<German>Copiloten bereiten sich ebenfalls vor für Paradropping.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_GET_READY">
 			<Original>Everyone Get Ready For Paradropping</Original>
+			<English>Everyone Get Ready For Paradropping</English>
 			<German>Alle Zum Paradrop Bereitmachen</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_SET_LOCATION">
 			<Original>Set Paradrop Location</Original>
+			<English>Set Paradrop Location</English>
 			<German>Paradrop Ort Auswählen</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_VEH_PARA">
 			<Original>Vehicle Parachute</Original>
+			<English>Vehicle Parachute</English>
 			<German>Fahrzeugfallschirm</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_ATTACH_VEH_PARA">
 			<Original>Attach Vehicle Parachute</Original>
+			<English>Attach Vehicle Parachute</English>
 			<German>Fahrzeugfallschirm Anbringen</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DETACH_VEH_PARA">
 			<Original>Detach Vehicle Parachute</Original>
+			<English>Detach Vehicle Parachute</English>
 			<German>Fahrzeugfallschirm Entfernen</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DEPLOY_HEIGHT">
 			<Original>Parachute Opening Height</Original>
+			<English>Parachute Opening Height</English>
 			<German>Fallschirm Auslösehöhe</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DEPLOY_HEIGHT_TIP">
 			<Original>Height in meters, at which parachute will be opened. Only valid, if 'Override Automatic Opening Height' is checked.</Original>
+			<English>Height in meters, at which parachute will be opened. Only valid, if 'Override Automatic Opening Height' is checked.</English>
 			<German>Höhe in Meter, in welcher der Fallschirm ausgelöst wird. Nur gülitg, wenn 'Automatische Auslösehöhe Aufheben' ausgewählt ist.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_CARGO_DEPLOY_HEIGHT">
 			<Original>Vehicle Parachute Opening Height</Original>
+			<English>Vehicle Parachute Opening Height</English>
 			<German>Fahrzeugfallschirm Auslösehöhe</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_CARGO_DEPLOY_HEIGHT_TIP">
 			<Original>Height in meters, at which the vehicle parachute will be opened. Only valid, if 'Override Automatic Opening Height' is checked.</Original>
+			<English>Height in meters, at which the vehicle parachute will be opened. Only valid, if 'Override Automatic Opening Height' is checked.</English>
 			<German>Höhe in Meter, in welcher der Fahrzeugfallschirm ausgelöst wird. Nur gülitg, wenn 'Automatische Auslösehöhe Aufheben' ausgewählt ist.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_TOO_LIGHT">
 			<Original>Cargo too light (%1) for vehicle parachute. Minimal weight: %2.</Original>
+			<English>Cargo too light (%1) for vehicle parachute. Minimal weight: %2.</English>
 			<German>Last zu leicht (%1) für Fahrzeugfallschirm. Minimalgewicht: %2.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_TOO_HEAVY">
 			<Original>Cargo too heavy (%1) for vehicle parachute. Maximum weight: %2.</Original>
+			<English>Cargo too heavy (%1) for vehicle parachute. Maximum weight: %2.</English>
 			<German>Last zu schwer (%1) für Fahrzeugfallschirm. Maximalgewicht: %2.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DEPLOY_SUB">
 			<Original>Vehicle Parachute Settings</Original>
+			<English>Vehicle Parachute Settings</English>
 			<German>Fahrzeugfallschirm Einstellungen</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DEPLOY_INF">
 			<Original>Infantry Paradrop Settings</Original>
+			<English>Infantry Paradrop Settings</English>
 			<German>Infanterie Paradrop Einstellungen</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_OVERIDE">
 			<Original>Override Automatic Opening Height</Original>
+			<English>Override Automatic Opening Height</English>
 			<German>Automatische Auslösehöhe Aufheben</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_OVERIDE_TIP">
 			<Original>Override automatic calculation of parachute opening height with value listed below.</Original>
+			<English>Override automatic calculation of parachute opening height with value listed below.</English>
 			<German>Automatische Berrechnung der Auslösehöhe mit unten stehendem Wert überschreiben.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_CARGO_OVERIDE">
 			<Original>Override Automatic Opening Height</Original>
+			<English>Override Automatic Opening Height</English>
 			<German>Automatische Auslösehöhe Aufheben</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_CARGO_OVERIDE_TIP">
 			<Original>Override automatic calculation of parachute opening height with value listed below.</Original>
+			<English>Override automatic calculation of parachute opening height with value listed below.</English>
 			<German>Automatische Berrechnung der Auslösehöhe mit unten stehendem Wert überschreiben.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_ATTENTION">
 			<Original>ATTENTION!</Original>
+			<English>ATTENTION!</English>
 			<German>ACHTUNG!</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_ATTENTION2">
 			<Original>This vehicle requires cargo ropes of loads with an attached vehicle parachute to be at least %1 m long.</Original>
+			<English>This vehicle requires cargo ropes of loads with an attached vehicle parachute to be at least %1 m long.</English>
 			<German>Dieses Fahrzeug benötigt Lastseile von Ladungen mit einem daran befestigten Fahrzeugfallschirm mit einer Länge von mindestens %1 m.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_SECURITY_FACTOR">
 			<Original>Automatic Opening Height</Original>
+			<English>Automatic Opening Height</English>
 			<German>Automatische Auslösehöhe</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_SECURITY_FACTOR_TIP">
 			<Original>Type of automatic calculation of parachute opening height.</Original>
+			<English>Type of automatic calculation of parachute opening height.</English>
 			<German>Art der automatischen Berrechnung der Auslösehöhe.</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DEPLOY_FACTOR0">
 			<Original>Sportive</Original>
+			<English>Sportive</English>
 			<German>Sportlich</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DEPLOY_FACTOR1">
 			<Original>Normal</Original>
+			<English>Normal</English>
 			<German>Normal</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DEPLOY_FACTOR2">
 			<Original>Safe</Original>
+			<English>Safe</English>
 			<German>Sicher</German>
 		</Key>
 		<Key ID="STR_NIC_GRP_DEPLOY_FACTOR3">
 			<Original>Super Safe</Original>
+			<English>Super Safe</English>
 			<German>Supersicher</German>
 		</Key>
 	</Package>

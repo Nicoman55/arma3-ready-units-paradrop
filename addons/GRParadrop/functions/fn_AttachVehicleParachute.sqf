@@ -17,7 +17,8 @@
 // NIC_GRP_fnc_AttachVehicleParachute = {
 params [["_unit", objNull]];
 if (isNull _unit) exitWith {};
-if !(local _unit) exitWith {_this remoteExecCall [NIC_GRP_fnc_AttachVehicleParachute, _unit]};
+if !(local _unit) exitWith {_this remoteExecCall ["NIC_GRP_fnc_AttachVehicleParachute", _unit]};
+if !([_unit] call NIC_GRP_fnc_ActionCheckAttach) exitWith {};								// conditions may have changed since the menu was shown
 private _cargo = cursorObject;
 private _mass = getMass _cargo;
 private _strg = format ["%1 kg", round _mass];
@@ -32,7 +33,7 @@ removeBackpackGlobal _unit;
 private _holder = "groundweaponholder" createVehicle position _unit;
 _holder addBackpackCargoGlobal ["NIC_Bergen_dgtl_Para", 1];
 _holder attachTo _cargoOffsets;
-_cargo setVariable ["NIC_GRP_parachuteHolder", _holder];
+_cargo setVariable ["NIC_GRP_parachuteHolder", _holder, true];
 [_unit, "NIC_AddActionAttachParachute"] call NIC_GRP_fnc_RemoveAction;
 // diag_log formatText ["%1%2%3%4%5", time, "s  (NIC_GRP_fnc_AttachVehicleParachute) _cargo: ", _cargo];
 [_cargo] call NIC_GRP_fnc_AddActionDetachParachute;
